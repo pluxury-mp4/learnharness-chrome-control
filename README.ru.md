@@ -6,7 +6,7 @@
 
 Плагин даёт агенту LearnHarness доступ к отдельному сеансу Chrome во время уроков и практики. Можно попросить агента открыть страницу, прочитать видимый текст, нажать кнопку или заполнить поле.
 
-**[Скачать v1.0.1 для Windows](https://github.com/pluxury-mp4/learnharness-chrome-control/releases/tag/v1.0.1)** · [Обсуждение в сообществе LearnHarness](https://github.com/amosblomqvist/learnharness/discussions/1100)
+**[Скачать v1.1.0 для Windows](https://github.com/pluxury-mp4/learnharness-chrome-control/releases/tag/v1.1.0)** · [Обсуждение в сообществе LearnHarness](https://github.com/amosblomqvist/learnharness/discussions/1100)
 
 ## Как это работает
 
@@ -25,7 +25,7 @@ sequenceDiagram
 
 Для работы нужны Windows, Google Chrome и стандартная установка настольного LearnHarness 0.7.0. Плагин использует Puppeteer из комплекта LearnHarness.
 
-1. Скачайте [`chrome-control-1.0.1.zip`](https://github.com/pluxury-mp4/learnharness-chrome-control/releases/download/v1.0.1/chrome-control-1.0.1.zip) и распакуйте архив.
+1. Скачайте [`chrome-control-1.1.0.zip`](https://github.com/pluxury-mp4/learnharness-chrome-control/releases/download/v1.1.0/chrome-control-1.1.0.zip) и распакуйте архив.
 2. В LearnHarness откройте **Settings → Community plugins** и скопируйте папку `chrome-control` в указанный там каталог плагинов. Внутри каталога файл манифеста должен лежать по пути `chrome-control/dist/manifest.json`.
 3. Нажмите **Refresh plugins** и включите **Chrome Control**.
 
@@ -37,6 +37,12 @@ sequenceDiagram
 
 Chrome запускается в фоне с отдельным временным профилем для каждого чата. Вкладки и активные входы в аккаунты остаются в вашем обычном профиле Chrome.
 
+### Поиск источников в v1.1.0
+
+Агент может сам искать источники, когда они помогают в уроке. Команда `search` поддерживает DuckDuckGo, Google, Bing и Википедию. Агент может открывать результаты, читать страницы и приводить ссылки в ответе. Например, попросите составить план практики по CSS Grid с опорой на официальную документацию и учебные материалы.
+
+Поиск в браузере работает без API-ключа. Поисковики могут показать проверку на робота или ограничить автоматические запросы. В этом случае агент может сменить поисковик, найти ссылки в Википедии или открыть известный публичный источник напрямую.
+
 ### Как это выглядит в чате
 
 ![Учебный чат LearnHarness с вызовами Chrome Control и результатом заполнения тестовой формы](assets/learnharness-demo.png)
@@ -46,7 +52,7 @@ Chrome запускается в фоне с отдельным временны
 ## Совместимость и обратная связь
 
 > [!NOTE]
-> **v1.0.1 — предварительный выпуск.** В учебном чате LearnHarness 0.7.0 на Windows агент открыл тестовую страницу, заполнил поле, нажал кнопку, прочитал сгенерированный результат и закрыл Chrome. Другие ОС, нестандартные пути установки и более новые версии LearnHarness пока не проверены.
+> **v1.1.0 — предварительный выпуск.** В учебном чате LearnHarness 0.7.0 на Windows агент открыл тестовую страницу, заполнил поле, нажал кнопку, прочитал сгенерированный результат и закрыл Chrome. Другие ОС, нестандартные пути установки и более новые версии LearnHarness пока не проверены.
 
 Поделитесь своим сценарием в разделе [LearnHarness Show and tell](https://github.com/amosblomqvist/learnharness/discussions/1100). Если нашли ошибку, укажите версии LearnHarness и Chrome и шаги воспроизведения. [Сообщить об ошибке](https://github.com/pluxury-mp4/learnharness-chrome-control/issues)
 
