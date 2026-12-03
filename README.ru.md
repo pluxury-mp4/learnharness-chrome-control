@@ -1,6 +1,6 @@
 # Chrome Control для LearnHarness
 
-![Иллюстрация чата, связанного с окном браузера](assets/chrome-control-cover.jpg)
+![Chrome Control для LearnHarness, мраморное окно браузера с полем ввода и курсором на кнопке](assets/chrome-control-cover.jpg)
 
 [English](README.md) · **Русский**
 

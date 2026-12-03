@@ -1,6 +1,6 @@
 # Chrome Control for LearnHarness
 
-![Illustration of a chat bubble connected to a browser window](assets/chrome-control-cover.jpg)
+![Chrome Control for LearnHarness featuring a marble browser form and a pointer clicking its button](assets/chrome-control-cover.jpg)
 
 **English** · [Русский](README.ru.md)
 
