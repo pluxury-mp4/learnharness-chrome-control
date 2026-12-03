@@ -1,10 +1,25 @@
 # Chrome Control для LearnHarness
 
+![Иллюстрация чата, связанного с окном браузера](assets/chrome-control-cover.jpg)
+
 [English](README.md) · **Русский**
 
 Плагин даёт агенту LearnHarness доступ к отдельному сеансу Chrome во время уроков и практики. Можно попросить агента открыть страницу, прочитать видимый текст, нажать кнопку или заполнить поле.
 
-[Скачать v1.0.1 для Windows](https://github.com/pluxury-mp4/learnharness-chrome-control/releases/tag/v1.0.1) · [Обсуждение в сообществе LearnHarness](https://github.com/amosblomqvist/learnharness/discussions/1100)
+**[Скачать v1.0.1 для Windows](https://github.com/pluxury-mp4/learnharness-chrome-control/releases/tag/v1.0.1)** · [Обсуждение в сообществе LearnHarness](https://github.com/amosblomqvist/learnharness/discussions/1100)
+
+## Как это работает
+
+```mermaid
+sequenceDiagram
+    participant Lesson as Чат LearnHarness
+    participant Plugin as Chrome Control
+    participant Browser as Chrome
+    Lesson->>Plugin: Запрос на действие
+    Plugin->>Browser: Открытие, чтение, клик или ввод
+    Browser-->>Plugin: Состояние страницы
+    Plugin-->>Lesson: Результат
+```
 
 ## Установка
 
@@ -24,7 +39,8 @@ Chrome запускается в фоне с отдельным временны
 
 ## Совместимость и обратная связь
 
-**v1.0.1 — предварительный выпуск.** В учебном чате LearnHarness 0.7.0 на Windows агент открыл тестовую страницу, заполнил поле, нажал кнопку, прочитал сгенерированный результат и закрыл Chrome. Другие ОС, нестандартные пути установки и более новые версии LearnHarness пока не проверены.
+> [!NOTE]
+> **v1.0.1 — предварительный выпуск.** В учебном чате LearnHarness 0.7.0 на Windows агент открыл тестовую страницу, заполнил поле, нажал кнопку, прочитал сгенерированный результат и закрыл Chrome. Другие ОС, нестандартные пути установки и более новые версии LearnHarness пока не проверены.
 
 Поделитесь своим сценарием в разделе [LearnHarness Show and tell](https://github.com/amosblomqvist/learnharness/discussions/1100). Если нашли ошибку, укажите версии LearnHarness и Chrome и шаги воспроизведения. [Сообщить об ошибке](https://github.com/pluxury-mp4/learnharness-chrome-control/issues)
 

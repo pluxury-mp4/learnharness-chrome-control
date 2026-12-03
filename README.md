@@ -1,10 +1,25 @@
 # Chrome Control for LearnHarness
 
+![Illustration of a chat bubble connected to a browser window](assets/chrome-control-cover.jpg)
+
 **English** · [Русский](README.ru.md)
 
 Give your LearnHarness tutor a Chrome window it can use during teaching and practice sessions. Ask it to open a page, read visible text, click a button, or fill in a field.
 
-[Download v1.0.1 for Windows](https://github.com/pluxury-mp4/learnharness-chrome-control/releases/tag/v1.0.1) · [Join the LearnHarness discussion](https://github.com/amosblomqvist/learnharness/discussions/1100)
+**[Download v1.0.1 for Windows](https://github.com/pluxury-mp4/learnharness-chrome-control/releases/tag/v1.0.1)** · [Join the LearnHarness discussion](https://github.com/amosblomqvist/learnharness/discussions/1100)
+
+## How it works
+
+```mermaid
+sequenceDiagram
+    participant Lesson as LearnHarness chat
+    participant Plugin as Chrome Control
+    participant Browser as Chrome
+    Lesson->>Plugin: Request an action
+    Plugin->>Browser: Open, read, click, or fill
+    Browser-->>Plugin: Page state
+    Plugin-->>Lesson: Result
+```
 
 ## Install
 
@@ -24,7 +39,8 @@ Chrome runs in the background with a separate temporary profile for each chat. Y
 
 ## Compatibility and feedback
 
-**v1.0.1 is a pre-release.** A live LearnHarness 0.7.0 teaching chat on Windows successfully opened a test page, filled in a field, clicked a button, read back the generated result, and closed Chrome. Other operating systems, custom installation paths, and newer LearnHarness versions remain untested.
+> [!NOTE]
+> **v1.0.1 is a pre-release.** A live LearnHarness 0.7.0 teaching chat on Windows successfully opened a test page, filled in a field, clicked a button, read back the generated result, and closed Chrome. Other operating systems, custom installation paths, and newer LearnHarness versions remain untested.
 
 Share how you use the plugin in [LearnHarness Show and tell](https://github.com/amosblomqvist/learnharness/discussions/1100). For a bug report, include your LearnHarness and Chrome versions and the steps to reproduce it. [Report an issue](https://github.com/pluxury-mp4/learnharness-chrome-control/issues)
 
