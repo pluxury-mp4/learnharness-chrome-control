@@ -1,0 +1,33 @@
+# Chrome Control для LearnHarness
+
+[English](README.md) · **Русский**
+
+Плагин даёт агенту LearnHarness доступ к отдельному сеансу Chrome во время уроков и практики. Можно попросить агента открыть страницу, прочитать видимый текст, нажать кнопку или заполнить поле.
+
+[Скачать v1.0.1 для Windows](https://github.com/pluxury-mp4/learnharness-chrome-control/releases/tag/v1.0.1) · [Обсуждение в сообществе LearnHarness](https://github.com/amosblomqvist/learnharness/discussions/1100)
+
+## Установка
+
+Для работы нужны Windows, Google Chrome и стандартная установка настольного LearnHarness 0.7.0. Плагин использует Puppeteer из комплекта LearnHarness.
+
+1. Скачайте [`chrome-control-1.0.1.zip`](https://github.com/pluxury-mp4/learnharness-chrome-control/releases/download/v1.0.1/chrome-control-1.0.1.zip) и распакуйте архив.
+2. В LearnHarness откройте **Settings → Community plugins** и скопируйте папку `chrome-control` в указанный там каталог плагинов. Внутри каталога файл манифеста должен лежать по пути `chrome-control/dist/manifest.json`.
+3. Нажмите **Refresh plugins** и включите **Chrome Control**.
+
+## Как попробовать на уроке
+
+Откройте учебный или практический чат и отправьте такой запрос.
+
+> Открой https://example.com через Chrome Control, назови главный заголовок страницы и закрой Chrome.
+
+Chrome запускается в фоне с отдельным временным профилем для каждого чата. Вкладки и активные входы в аккаунты остаются в вашем обычном профиле Chrome.
+
+## Совместимость и обратная связь
+
+**v1.0.1 — предварительный выпуск.** В учебном чате LearnHarness 0.7.0 на Windows агент открыл тестовую страницу, заполнил поле, нажал кнопку, прочитал сгенерированный результат и закрыл Chrome. Другие ОС, нестандартные пути установки и более новые версии LearnHarness пока не проверены.
+
+Поделитесь своим сценарием в разделе [LearnHarness Show and tell](https://github.com/amosblomqvist/learnharness/discussions/1100). Если нашли ошибку, укажите версии LearnHarness и Chrome и шаги воспроизведения. [Сообщить об ошибке](https://github.com/pluxury-mp4/learnharness-chrome-control/issues)
+
+## Лицензия
+
+[AGPL-3.0-only](LICENSE)

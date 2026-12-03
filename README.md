@@ -1,17 +1,33 @@
-# Chrome Control для LearnHarness
+# Chrome Control for LearnHarness
 
-Плагин для стандартной установки LearnHarness 0.7.0 на Windows. Использует Google Chrome и Puppeteer из комплекта LearnHarness. Агент открывает страницы, читает видимый текст, нажимает элементы и заполняет поля.
+**English** · [Русский](README.ru.md)
 
-1. В LearnHarness откройте **Settings → Community plugins** и скопируйте папку `chrome-control` в указанный каталог плагинов.
-2. Нажмите **Refresh** и включите **Chrome Control**.
-3. В учебной или практической сессии попросите агента: «Открой https://example.com через Chrome, прочитай заголовок и закрой браузер».
+Give your LearnHarness tutor a Chrome window it can use during teaching and practice sessions. Ask it to open a page, read visible text, click a button, or fill in a field.
 
-Chrome запускается в фоне с отдельным временным профилем для чата. Вкладки и авторизация вашего обычного окна Chrome в него не переносятся. Агент закрывает сеанс действием `close`.
+[Download v1.0.1 for Windows](https://github.com/pluxury-mp4/learnharness-chrome-control/releases/tag/v1.0.1) · [Join the LearnHarness discussion](https://github.com/amosblomqvist/learnharness/discussions/1100)
 
-## Установка из релиза
+## Install
 
-Скачайте `chrome-control-1.0.1.zip` со страницы Releases и распакуйте архив. После копирования структура должна выглядеть так: `<каталог плагинов>/chrome-control/dist/manifest.json`.
+**Requirements:** Windows, Google Chrome, and a standard desktop installation of LearnHarness 0.7.0. The plugin uses the Puppeteer package bundled with LearnHarness.
 
-Проверено на Windows с LearnHarness 0.7.0 и Google Chrome. Плагин использует Puppeteer из стандартного каталога установки LearnHarness. Поддержка других ОС и нестандартных путей установки не проверена.
+1. Download [`chrome-control-1.0.1.zip`](https://github.com/pluxury-mp4/learnharness-chrome-control/releases/download/v1.0.1/chrome-control-1.0.1.zip) and extract it.
+2. Open **Settings → Community plugins** in LearnHarness. Copy the extracted `chrome-control` folder into the plugin directory shown there. The manifest should be at `chrome-control/dist/manifest.json` inside that directory.
+3. Click **Refresh plugins** and enable **Chrome Control**.
 
-Лицензия — AGPL-3.0-only.
+## Try it in a lesson
+
+Start a teaching or practice session and send this message.
+
+> Use Chrome Control to open https://example.com, tell me the main heading you see, and close Chrome.
+
+Chrome runs in the background with a separate temporary profile for each chat. Your regular tabs and signed-in sessions stay in your personal Chrome profile.
+
+## Compatibility and feedback
+
+**v1.0.1 is a pre-release.** A live LearnHarness 0.7.0 teaching chat on Windows successfully opened a test page, filled in a field, clicked a button, read back the generated result, and closed Chrome. Other operating systems, custom installation paths, and newer LearnHarness versions remain untested.
+
+Share how you use the plugin in [LearnHarness Show and tell](https://github.com/amosblomqvist/learnharness/discussions/1100). For a bug report, include your LearnHarness and Chrome versions and the steps to reproduce it. [Report an issue](https://github.com/pluxury-mp4/learnharness-chrome-control/issues)
+
+## License
+
+[AGPL-3.0-only](LICENSE)
