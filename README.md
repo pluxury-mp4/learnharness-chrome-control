@@ -37,6 +37,12 @@ Start a teaching or practice session and send this message.
 
 Chrome runs in the background with a separate temporary profile for each chat. Your regular tabs and signed-in sessions stay in your personal Chrome profile.
 
+### What it looks like
+
+![LearnHarness teaching chat with Chrome Control tool calls and the result of filling and submitting a test form](assets/learnharness-demo.png)
+
+In this test, the agent entered `LearnHarness`, clicked **Apply**, read the generated token, and closed Chrome.
+
 ## Compatibility and feedback
 
 > [!NOTE]
