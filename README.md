@@ -6,7 +6,7 @@
 
 Give your LearnHarness tutor a Chrome window it can use during teaching and practice sessions. Ask it to open a page, read visible text, click a button, or fill in a field.
 
-**[Download v1.1.0 for Windows](https://github.com/pluxury-mp4/learnharness-chrome-control/releases/tag/v1.1.0)** · [Join the LearnHarness discussion](https://github.com/amosblomqvist/learnharness/discussions/1100)
+**[Download v1.2.0 for Windows](https://github.com/pluxury-mp4/learnharness-chrome-control/releases/tag/v1.2.0)** · [Join the LearnHarness discussion](https://github.com/amosblomqvist/learnharness/discussions/1100)
 
 ## How it works
 
@@ -25,17 +25,19 @@ sequenceDiagram
 
 **Requirements:** Windows, Google Chrome, and a standard desktop installation of LearnHarness 0.7.0. The plugin uses the Puppeteer package bundled with LearnHarness.
 
-1. Download [`chrome-control-1.1.0.zip`](https://github.com/pluxury-mp4/learnharness-chrome-control/releases/download/v1.1.0/chrome-control-1.1.0.zip) and extract it.
+1. Download [`chrome-control-1.2.0.zip`](https://github.com/pluxury-mp4/learnharness-chrome-control/releases/download/v1.2.0/chrome-control-1.2.0.zip) and extract it.
 2. Open **Settings → Community plugins** in LearnHarness. Copy the extracted `chrome-control` folder into the plugin directory shown there. The manifest should be at `chrome-control/dist/manifest.json` inside that directory.
 3. Click **Refresh plugins** and enable **Chrome Control**.
 
 ## Try it in a lesson
 
+Open **Chrome Control** under **Settings → Community plugins** to choose when the tutor should use Chrome, whether new browser sessions show a window, and which search engine to use by default. **Check Chrome** opens a self-contained test page in a temporary browser and reports the Chrome version.
+
 Start a teaching or practice session and send this message.
 
 > Use Chrome Control to open https://example.com, tell me the main heading you see, and close Chrome.
 
-Chrome runs in the background with a separate temporary profile for each chat. Your regular tabs and signed-in sessions stay in your personal Chrome profile.
+By default, Chrome runs in the background with a separate temporary profile for each chat.
 
 ### Web research in v1.1.0
 
@@ -52,7 +54,7 @@ In this test, the agent entered `LearnHarness`, clicked **Apply**, read the gene
 ## Compatibility and feedback
 
 > [!NOTE]
-> **v1.1.0 is a pre-release.** A live LearnHarness 0.7.0 teaching chat on Windows successfully opened a test page, filled in a field, clicked a button, read back the generated result, and closed Chrome. Other operating systems, custom installation paths, and newer LearnHarness versions remain untested.
+> **v1.2.0 is a pre-release.** Settings, Chrome diagnostics, Wikipedia search, and form interaction were tested on Windows with LearnHarness 0.8.0.
 
 Share how you use the plugin in [LearnHarness Show and tell](https://github.com/amosblomqvist/learnharness/discussions/1100). For a bug report, include your LearnHarness and Chrome versions and the steps to reproduce it. [Report an issue](https://github.com/pluxury-mp4/learnharness-chrome-control/issues)
 
