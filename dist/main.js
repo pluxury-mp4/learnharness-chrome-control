@@ -1,8 +1,11 @@
 export function activate(ctx) {
-  const russian = navigator.language.toLowerCase().startsWith("ru");
-  const text = (en, ru) => russian ? ru : en;
-
   ctx.registerSettings((container, signal) => {
+    let settings;
+    const systemLanguage = navigator.language.toLowerCase().split("-")[0];
+    const text = (en, ru) => {
+      const language = settings?.language;
+      return (language === "en" || language === "ru" ? language : systemLanguage) === "ru" ? ru : en;
+    };
     const fields = document.createElement("div");
     const check = document.createElement("div");
     const status = document.createElement("p");
@@ -12,8 +15,8 @@ export function activate(ctx) {
     check.style.marginTop = "1rem";
     container.append(fields, check, status);
 
-    let settings;
     let rows;
+    let diagnostic = () => "";
     const options = { signal };
     const row = (key, props) => ({
       ...props,
@@ -22,7 +25,12 @@ export function activate(ctx) {
       async onChange(value) {
         const saved = await ctx.call("set-setting", { key, value });
         settings = { ...settings, [key]: saved[key] };
-        if (!signal.aborted) rows.update(schema());
+        if (signal.aborted) return;
+        rows.update(schema());
+        if (key === "language") {
+          button.update({ label: text("Check Chrome", "Проверить Chrome") });
+          status.textContent = diagnostic();
+        }
       },
     });
     const schema = () => ({ rows: [
@@ -50,6 +58,15 @@ export function activate(ctx) {
           { value: "wikipedia", label: text("Search Wikipedia", "Поиск по Википедии") },
         ],
       }),
+      row("language", {
+        type: "dropdown",
+        label: text("Interface language", "Язык интерфейса"),
+        options: [
+          { value: "auto", label: text("System language", "Язык системы") },
+          { value: "en", label: "English" },
+          { value: "ru", label: "Русский" },
+        ],
+      }),
     ] });
 
     let checking = false;
@@ -60,15 +77,19 @@ export function activate(ctx) {
         if (checking) return;
         checking = true;
         button.update({ disabled: true });
-        status.textContent = text("Checking Chrome…", "Проверяем Chrome…");
+        diagnostic = () => text("Checking Chrome…", "Проверяем Chrome…");
+        status.textContent = diagnostic();
         try {
           const { version } = await ctx.call("check-chrome");
-          if (!signal.aborted) status.textContent = text("Chrome is working", "Chrome работает") + " · " + version;
+          diagnostic = () => text("Chrome is working", "Chrome работает") + " · " + version;
         } catch (error) {
-          if (!signal.aborted) status.textContent = text("Chrome check failed. ", "Проверка Chrome не прошла. ") + error.message;
+          diagnostic = () => text("Chrome check failed. ", "Проверка Chrome не прошла. ") + error.message;
         } finally {
           checking = false;
-          if (!signal.aborted) button.update({ disabled: false });
+          if (!signal.aborted) {
+            status.textContent = diagnostic();
+            button.update({ disabled: false });
+          }
         }
       },
     }, options);
@@ -77,7 +98,8 @@ export function activate(ctx) {
       if (signal.aborted) return;
       settings = value;
       rows = ctx.ui.mountSettingsRows(fields, schema(), options);
-      if (status.textContent === loading) status.textContent = "";
+      button.update({ label: text("Check Chrome", "Проверить Chrome") });
+      status.textContent = diagnostic();
     }).catch(error => {
       if (!signal.aborted && !checking) status.textContent = error.message;
     });

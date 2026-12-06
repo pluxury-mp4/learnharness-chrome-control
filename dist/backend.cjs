@@ -9,11 +9,12 @@ const searchEngines = new Map([
   ["wikipedia", ["https://en.wikipedia.org/w/index.php", "search"]],
 ]);
 
-const defaults = { browsing: "proactive", showChrome: false, searchEngine: "duckduckgo" };
+const defaults = { browsing: "proactive", showChrome: false, searchEngine: "duckduckgo", language: "auto" };
 const validators = {
   browsing: value => value === "proactive" || value === "on-request",
   showChrome: value => typeof value === "boolean",
   searchEngine: value => searchEngines.has(value),
+  language: value => value === "auto" || value === "en" || value === "ru",
 };
 
 exports.activate = ctx => {
